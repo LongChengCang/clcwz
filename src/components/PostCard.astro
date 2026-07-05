@@ -1,0 +1,39 @@
+--- 
+export interface Props {
+  title: string;
+  date: Date;
+  tags: string[];
+  summary: string;
+  href: string;
+  isExternal: boolean;
+  emoji?: string;
+  index: number;
+}
+const { title, date, tags, summary, href, isExternal, emoji, index } = Astro.props;
+const link = href;
+---
+<a href={link} class="post animate-in" style={`animation-delay:${index * 0.05}s`}>
+  <span class="post-date">{date.toISOString().slice(0, 10)}</span>
+  <span class="post-title">{title}{isExternal && <span class="ext-icon">↗</span>}</span>
+  <span class="post-tags">
+    {tags.map(tag => <span>{tag}</span>)}
+    {isExternal && <span class="badge-external">公众号</span>}
+  </span>
+</a>
+
+<style>
+.post{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid #f5f0ea;text-decoration:none;transition:all .2s}
+.post:last-child{border-bottom:none}
+.post:hover{opacity:.7}
+.post-date{font-size:13px;color:#94a3b8;font-variant-numeric:tabular-nums;flex-shrink:0;width:80px}
+.post-title{font-size:15px;font-weight:500;color:#1e293b;flex:1;min-width:0}
+.post-title .ext-icon{font-size:12px;color:#94a3b8;margin-left:2px}
+.post-tags{display:flex;gap:6px;flex-shrink:0}
+.post-tags span{font-size:11px;color:#94a3b8;background:#f5f0ea;padding:2px 10px;border-radius:10px}
+.badge-external{background:#e8f4f8;color:#2B7FD8;padding:1px 10px;border-radius:10px;font-size:11px;font-weight:500;display:inline-block}
+@media(max-width:640px){
+  .post{flex-wrap:wrap;gap:6px}
+  .post-date{width:auto}
+  .post-tags{display:none}
+}
+</style>

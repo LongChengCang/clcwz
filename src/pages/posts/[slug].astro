@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const { title, date, tags, summary } = post.data;
+---
+<BaseLayout title={`${title} - clcwz`} description={summary}>
+  <article class="post-detail">
+    <header style="margin-bottom:32px">
+      <a href="/articles/" style="display:inline-block;color:#94a3b8;font-size:13px;margin-bottom:16px">← 返回文章</a>
+      <h1>{title}</h1>
+      <div style="font-size:13px;color:#94a3b8">
+        {date.toISOString().slice(0, 10)}
+        {tags.map(tag => <span style="margin-left:8px;padding:2px 12px;border-radius:10px;font-size:12px;background:#f5f0ea;color:#64748b">{tag}</span>)}
+      </div>
+    </header>
+    <div class="content">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

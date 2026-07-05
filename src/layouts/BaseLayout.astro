@@ -1,0 +1,108 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Inter","Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fefcf6;color:#1e293b;line-height:1.7;padding-bottom:0}
+a{text-decoration:none;color:inherit}
+.nav{display:flex;align-items:center;height:64px;border-bottom:1px solid #f0ebe3;background:rgba(254,252,246,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;padding:0 24px}
+.nav-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;height:64px;width:100%}
+.nav-logo{font-weight:700;font-size:20px;color:#1e293b;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-logo .mark{width:28px;height:28px;background:#2B7FD8;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700}
+.nav-links{display:flex;gap:2px;margin-left:auto;align-items:center}
+.nav-links a,.nav-drop a{color:#64748b;font-size:14px;font-weight:500;padding:8px 16px;border-radius:8px;transition:all .2s;display:block}
+.nav-links a:hover,.nav-drop a:hover{color:#1e293b;background:#f5f0ea}
+.nav-links a[aria-current="page"],.nav-drop a.active{color:#1e293b;background:#f0ebe3;font-weight:600}
+.nav-drop{position:relative}
+.nav-drop-menu{position:absolute;top:100%;left:0;margin-top:4px;background:#fff;border:1px solid #f0ebe3;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.06);padding:6px;display:none;min-width:120px;z-index:200}
+.nav-drop:hover .nav-drop-menu{display:block}
+.nav-drop-menu a{display:block;padding:8px 16px;font-size:13px;color:#64748b;border-radius:6px;white-space:nowrap}
+.nav-drop-menu a:hover{background:#f5f0ea;color:#1e293b}
+.page-wrap{max-width:860px;margin:0 auto;padding:0 24px;min-height:calc(100vh - 280px)}
+.footer{text-align:center;padding:48px 24px;margin-top:40px;border-top:1px solid #f0ebe3;position:relative}
+.footer-links{display:flex;justify-content:center;gap:24px;margin-bottom:16px}
+.footer-links a{color:#94a3b8;font-size:13px;transition:color .2s}
+.footer-links a:hover{color:#1e293b}
+.footer p{color:#c0b8a8;font-size:13px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeUp .4s ease both}
+.hero{padding:32px 0 40px}
+.hero h1{font-size:34px;font-weight:700;color:#1e293b;letter-spacing:-.5px;line-height:1.2}
+.hero h1 .highlight{color:#2B7FD8}
+.hero p{color:#64748b;font-size:15px;margin-top:10px;max-width:500px}
+.hero-stats{display:flex;gap:28px;margin-top:20px}
+.hero-stats span{font-size:13px;color:#94a3b8}
+.hero-stats strong{display:block;font-size:20px;color:#1e293b;font-weight:600}
+.section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;padding-top:40px}
+.section-header h2{font-size:15px;font-weight:600;color:#1e293b;text-transform:uppercase;letter-spacing:.5px}
+.section-header .more{font-size:13px;color:#94a3b8;transition:color .2s}
+.section-header .more:hover{color:#2B7FD8}
+.filters{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.filter-btn{padding:6px 18px;border-radius:20px;border:1px solid #f0ebe3;background:#fff;font-size:13px;color:#64748b;font-weight:500;transition:all .2s;cursor:pointer;font-family:inherit}
+.filter-btn:hover{border-color:#d5cdc0}
+.filter-btn.active{background:#1e293b;border-color:#1e293b;color:#fff}
+.page-top{padding:0 0 24px}
+.page-top h1{font-size:28px;font-weight:700;color:#1e293b;margin-bottom:16px}
+.tools-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tool-item{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 8px;background:#fff;border:1px solid #f0ebe3;border-radius:12px;transition:all .25s;cursor:pointer;text-decoration:none}
+.tool-item:hover{border-color:#d5cdc0;box-shadow:0 4px 16px rgba(0,0,0,.04);transform:translateY(-3px)}
+.tool-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;font-weight:600}
+.tool-icon .zb{color:#fff;font-weight:700;font-size:16px}
+
+.tool-name{font-size:12px;color:#64748b;text-align:center;font-weight:500}
+
+
+body::after{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(43,127,216,0.06) 1.5px,transparent 1.5px);background-size:32px 32px;pointer-events:none;z-index:-1}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo"><span class="mark">C</span>clcwz</a>
+    <div class="nav-links">
+      <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>首页</a>
+      <div class="nav-drop">
+        <a href="/articles/" class:list={{active:Astro.url.pathname.startsWith('/articles')}}>文章 <span style="font-size:11px">&#9662;</span></a>
+        <div class="nav-drop-menu">
+          <a href="/articles/">全部</a>
+          <a href="/articles/#技术">技术</a>
+          <a href="/articles/#生活">生活</a>
+          <a href="/articles/#读书">读书</a>
+          <a href="/articles/#随笔">随笔</a>
+          <a href="/articles/#项目">项目</a>
+        </div>
+      </div>
+      <a href="/about" aria-current={Astro.url.pathname.startsWith('/about') ? 'page' : undefined}>关于</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <slot />
+</div>
+
+<div class="footer">
+  <div class="footer-links">
+    <a href="/">首页</a>
+    <a href="/about">关于</a>
+  </div>
+  <p>&#169; 2026 clcwz</p>
+</div>
+
+
+</body>
+</html>

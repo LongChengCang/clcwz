@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const selfPosts = await getCollection('posts');
+const self = selfPosts.map(p => ({
+  title: p.data.title, date: p.data.date, tags: p.data.tags,
+  summary: p.data.summary, emoji: p.data.emoji || '',
+  href: '/posts/' + p.slug + '/', isExternal: false, slug: p.slug,
+}));
+const all = [...self].sort((a,b) => b.date.getTime() - a.date.getTime());
+
+const tools = [
+  {link:'https://zbxx.clcwz.com',bg:'#1e293b,#0f172a',label:'ZB',name:'招投标信息查询',cls:'zb'},
+  {link:'#',bg:'#dbeafe,#eff6ff',label:'📷',name:'图片压缩',cls:''},
+  {link:'#',bg:'#fef3c7,#fef9c3',label:'🌤️',name:'天气查询',cls:''},
+  {link:'#',bg:'#ede9fe,#f5f3ff',label:'✍️',name:'Markdown 笔记',cls:''},
+  {link:'#',bg:'#d1fae5,#ecfdf5',label:'📱',name:'二维码生成',cls:''},
+  {link:'#',bg:'#fce7f3,#fdf2f8',label:'🔳',name:'文字识别',cls:''},
+  {link:'#',bg:'#e0f2fe,#f0f9ff',label:'📅',name:'日期计算器',cls:''},
+  {link:'#',bg:'#f5f3ff,#ede9fe',label:'🔗',name:'短链接生成',cls:''},
+  {link:'#',bg:'#e6f7ff,#f0faff',label:'📊',name:'数据图表',cls:''},
+  {link:'#',bg:'#fef2f2,#fef2f2',label:'🍅',name:'番茄钟',cls:''},
+];
+---
+<BaseLayout title="clcwz">
+  <section class="hero">
+    <h1>Hi，我是 <span class="highlight">clcwz</span></h1>
+    <p>技术笔记、生活随笔，还有一些自己折腾的小项目。</p>
+    <div class="hero-stats">
+      <span><strong>{selfPosts.length}</strong> 篇文章</span>
+      <span><strong>3</strong> 个项目</span>
+    </div>
+  </section>
+  <div class="section-header">
+    <h2>最新文章</h2>
+    <a href="/articles/" class="more">查看全部 →</a>
+  </div>
+  {all.slice(0,5).map((post,i) => (
+    <PostCard title={post.title} date={post.date} tags={post.tags} summary={post.summary} href={post.href} isExternal={false} emoji={post.emoji} index={i} />
+  ))}
+  <div class="section-header">
+    <h2>实用小工具</h2>
+  </div>
+  <div class="tools-grid">
+    {tools.map(t => (
+      <a href={t.link} target={t.link.startsWith('http')?'_blank':undefined} class="tool-item">
+        <div class="tool-icon" style={`background:linear-gradient(135deg,${t.bg})`}>
+          <span class:list={{zb:t.cls==='zb'}}>{t.label}</span>
+        </div>
+        <span class="tool-name">{t.name}</span>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

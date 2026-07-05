@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人站点 · 设计预览</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: #f5f6f8;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(#d0d5dd 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: -1;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .nav { background: rgba(255,255,255,.88); backdrop-filter: blur(12px); border-bottom: 1px solid #eef0f4; position: sticky; top: 0; z-index: 100; padding: 0 24px; }
+  .nav-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; height: 60px; gap: 32px; }
+  .nav-logo { font-weight: 700; font-size: 20px; color: #0f172a; letter-spacing: -.3px; display: flex; align-items: center; gap: 10px; }
+  .nav-logo .mark { width: 28px; height: 28px; background: linear-gradient(135deg, #3b82f6, #6366f1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; }
+  .nav-links { display: flex; gap: 4px; margin-left: auto; }
+  .nav-links a { color: #64748b; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 8px; transition: all .2s; }
+  .nav-links a:hover { color: #0f172a; background: #f1f5f9; }
+  .nav-links a.active { color: #0f172a; background: #eef2ff; font-weight: 600; }
+
+  .hero { position: relative; overflow: hidden; margin-bottom: 40px; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); z-index: 0; }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(99,102,241,.15) 1px, transparent 1px); background-size: 24px 24px; }
+  .hero-glow { position: absolute; top: -40%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(59,130,246,.2) 0%, transparent 70%); border-radius: 50%; }
+  .hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 60px 24px 56px; }
+  .hero h1 { font-size: 36px; font-weight: 800; color: #fff; letter-spacing: -.5px; line-height: 1.2; }
+  .hero h1 .highlight { background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { color: #94a3b8; font-size: 15px; margin-top: 12px; max-width: 460px; }
+  .hero-stats { display: flex; gap: 32px; margin-top: 24px; }
+  .hero-stats span { font-size: 13px; color: #64748b; }
+  .hero-stats strong { display: block; font-size: 22px; color: #f1f5f9; font-weight: 700; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  .filters { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .filter-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid #e2e8f0; background: #fff; font-size: 13px; color: #64748b; cursor: default; font-weight: 500; transition: all .2s; }
+  .filter-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; }
+  .filter-btn:hover { border-color: #94a3b8; }
+
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+  .section-header h2 { font-size: 16px; font-weight: 700; color: #0f172a; letter-spacing: -.2px; }
+  .section-header .more { font-size: 13px; color: #94a3b8; transition: color .2s; }
+  .section-header .more:hover { color: #3b82f6; }
+
+  .post { background: #fff; border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; border: 1px solid #f1f3f5; transition: all .25s; display: flex; gap: 20px; cursor: default; position: relative; }
+  .post:hover { border-color: #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,.06); transform: translateY(-2px); }
+  .post:active { transform: translateY(0); }
+  .post-cover { width: 120px; min-height: 84px; border-radius: 8px; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 22px; position: relative; }
+  .post-cover .overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,.02), rgba(0,0,0,.06)); border-radius: 8px; }
+  .post-body { flex: 1; min-width: 0; }
+  .post-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #94a3b8; margin-bottom: 6px; flex-wrap: wrap; }
+  .post-meta .date { font-variant-numeric: tabular-nums; }
+  .post-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: #d0d5dd; }
+  .post-meta .tag { background: #f1f5f9; padding: 2px 10px; border-radius: 10px; font-size: 11px; color: #64748b; font-weight: 500; }
+  .post-meta .badge-external { background: #eff6ff; color: #3b82f6; padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .post-meta .badge-project { background: #f0fdf4; color: #16a34a; padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .post-title { font-size: 17px; font-weight: 650; color: #0f172a; line-height: 1.45; margin-bottom: 6px; transition: color .2s; }
+  .post:hover .post-title { color: #3b82f6; }
+  .post-title .ext-icon { font-size: 12px; color: #94a3b8; margin-left: 3px; transition: transform .2s; display: inline-block; }
+  .post:hover .ext-icon { transform: translate(2px, -2px); }
+  .post-summary { font-size: 14px; color: #64748b; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .footer { text-align: center; padding: 48px 24px; margin-top: 40px; border-top: 1px solid #eef0f4; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+  .footer-links a { color: #94a3b8; font-size: 13px; transition: color .2s; }
+  .footer-links a:hover { color: #0f172a; }
+  .footer p { color: #b0b8c0; font-size: 13px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .post { animation: fadeUp .4s ease both; }
+  .post:nth-child(1) { animation-delay: .05s; }
+  .post:nth-child(2) { animation-delay: .10s; }
+  .post:nth-child(3) { animation-delay: .15s; }
+  .post:nth-child(4) { animation-delay: .20s; }
+  .post:nth-child(5) { animation-delay: .25s; }
+  .post:nth-child(6) { animation-delay: .30s; }
+
+  @media (max-width: 640px) {
+    .post { flex-direction: column; padding: 16px 18px; }
+    .post-cover { width: 100%; height: 160px; }
+    .nav-inner { gap: 12px; }
+    .nav-links a { padding: 8px 10px; font-size: 13px; }
+    .hero-inner { padding: 40px 20px 36px; }
+    .hero h1 { font-size: 26px; }
+    .hero-stats { gap: 20px; }
+    .hero-stats strong { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo"><span class="mark">C</span>clcwz</div>
+    <div class="nav-links">
+      <a href="#" class="active">首页</a>
+      <a href="#">图文</a>
+      <a href="#">工具</a>
+      <a href="#">关于</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <h1>Hi, 我是 <span class="highlight">clcwz</span></h1>
+    <p>记录技术笔记、生活随想，还有一些自己折腾的小项目。</p>
+    <div class="hero-stats">
+      <span><strong>12</strong> 篇文章</span>
+      <span><strong>3</strong> 个项目</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="filters">
+    <span class="filter-btn active">全部</span>
+    <span class="filter-btn">技术</span>
+    <span class="filter-btn">生活</span>
+    <span class="filter-btn">读书</span>
+    <span class="filter-btn">随笔</span>
+    <span class="filter-btn">项目</span>
+  </div>
+
+  <div class="section-header">
+    <h2>最新文章</h2>
+    <a href="#" class="more">查看全部 →</a>
+  </div>
+
+  <!-- 本站文章 -->
+  <div class="post">
+    <div class="post-cover" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);">
+      <span>📷</span>
+      <div class="overlay"></div>
+    </div>
+    <div class="post-body">
+      <div class="post-meta">
+        <span class="date">2026-07-05</span>
+        <span class="dot"></span>
+        <span class="tag">生活</span>
+        <span class="tag">摄影</span>
+      </div>
+      <div class="post-title">夏日傍晚的湖边散步</div>
+      <div class="post-summary">沿着湖边走了很远，夕阳把水面染成金色。用手机随手拍了几张，觉得这一刻值得记下来。</div>
+    </div>
+  </div>
+
+  <!-- 公众号文章混在同一条时间线里，不分隔 -->
+  <div class="post">
+    <div class="post-cover" style="background:linear-gradient(135deg,#fef3c7,#fef9c3);">
+      <span>📖</span>
+      <div class="overlay"></div>
+    </div>
+    <div class="post-body">
+      <div class="post-meta">
+        <span class="date">2026-07-03</span>
+        <span class="dot"></span>
+        <span class="tag">读书</span>
+        <span class="badge-external">公众号</span>
+      </div>
+      <div class="post-title">《设计数据密集型应用》读书笔记 <span class="ext-icon">↗</span></div>
+      <div class="post-summary">这篇文章发在公众号上，整理了一些关于分布式系统设计的核心想法。</div>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="post-cover" style="background:linear-gradient(135deg,#ede9fe,#f5f3ff);">
+      <span>🐍</span>
+      <div class="overlay"></div>
+    </div>
+    <div class="post-body">
+      <div class="post-meta">
+        <span class="date">2026-06-28</span>
+        <span class="dot"></span>
+        <span class="tag">技术</span>
+        <span class="tag">Python</span>
+      </div>
+      <div class="post-title">用 Python 爬取招标信息的踩坑记录</div>
+      <div class="post-summary">51 个来源网站，有些藏在 iframe 里，有些用的 SPA 路由。边爬边修，前前后后改了好多版，这里记一下关键问题。</div>
+    </div>
+  </div>
+
+  <!-- 公众号文章也混着，按时间排序 -->
+  <div class="post">
+    <div class="post-cover" style="background:linear-gradient(135deg,#d1fae5,#ecfdf5);">
+      <span>✍️</span>
+      <div class="overlay"></div>
+    </div>
+    <div class="post-body">
+      <div class="post-meta">
+        <span class="date">2026-06-20</span>
+        <span class="dot"></span>
+        <span class="tag">随笔</span>
+        <span class="tag">项目</span>
+        <span class="badge-external">公众号</span>
+      </div>
+      <div class="post-title">最近在折腾的一些小项目 <span class="ext-icon">↗</span></div>
+      <div class="post-summary">招投标工具、个人网站、还有一些没公开的小玩意，简单聊聊最近在写什么。</div>
+    </div>
+  </div>
+
+  <!-- 子项目入口，同样在列表里 -->
+  <div class="post" style="cursor:pointer;">
+    <div class="post-cover" style="background:linear-gradient(135deg,#1e293b,#0f172a);">
+      <span style="color:#fff;font-weight:700;font-size:18px;">ZB</span>
+      <div class="overlay"></div>
+    </div>
+    <div class="post-body">
+      <div class="post-meta">
+        <span class="badge-project">独立项目</span>
+      </div>
+      <div class="post-title">招投标信息查询 <span class="ext-icon">↗</span></div>
+      <div class="post-summary">自动抓取 51 个来源的招投标公告，分类展示、历史比对、每日推送。点此打开独立站点。</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-links">
+    <a href="#">首页</a>
+    <a href="#">关于</a>
+    <a href="#">GitHub</a>
+  </div>
+  <div>© 2026 clcwz</div>
+</div>
+
+</body>
+</html>
