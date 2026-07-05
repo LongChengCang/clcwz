@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300;
+  }
+  ::selection {
+    @apply bg-accent-500/20;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-700 rounded-full; }
+}
+
+@layer components {
+  .page-container {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16;
+  }
+  .card {
+    @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* HELLO stroke animation */
+.hello-word { margin: auto; color: #111; stroke: currentColor; }
+.dark .hello-word { color: #e5e7eb; }
+
+.H-left-stroke { stroke-dasharray: 124px; stroke-dashoffset: 124px; animation: H-left-move 20s ease forwards; }
+.H-mid-stroke { stroke-dasharray: 37px; stroke-dashoffset: 37px; animation: H-mid-move 9s ease forwards; }
+.H-right-stroke { stroke-dasharray: 124px; stroke-dashoffset: 124px; animation: H-right-move 13s ease forwards; }
+.E-left-stroke { stroke-dasharray: 124px; stroke-dashoffset: 124px; animation: E-left-move 20s ease forwards; }
+.E-top-stroke { stroke-dasharray: 47px; stroke-dashoffset: 47px; animation: E-top-move 10s ease forwards; }
+.E-mid-stroke { stroke-dasharray: 42px; stroke-dashoffset: 42px; animation: E-mid-move 10s ease forwards; }
+.E-bottom-stroke { stroke-dasharray: 47px; stroke-dashoffset: 47px; animation: E-bottom-move 10s ease forwards; }
+.L-one-long-stroke { stroke-dasharray: 124px; stroke-dashoffset: 124px; animation: L-one-long-move 20s ease forwards; }
+.L-one-short-stroke { stroke-dasharray: 44px; stroke-dashoffset: 44px; animation: L-one-short-move 10s ease forwards; }
+.L-two-long-stroke { stroke-dasharray: 124px; stroke-dashoffset: 124px; animation: L-two-long-move 20s ease forwards; }
+.L-two-short-stroke { stroke-dasharray: 44px; stroke-dashoffset: 44px; animation: L-two-short-move 10s ease forwards; }
+.O-stroke { stroke-dasharray: 302px; stroke-dashoffset: 302px; animation: O-move 20s ease forwards; }
+.red-dot { stroke-width: 44px; stroke-linecap: round; animation: red-dot-grow 8s ease-out forwards; }
+
+@keyframes H-left-move { 0% { stroke-dashoffset: 124px; } 5% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes H-mid-move { 0% { stroke-dashoffset: 37px; } 5% { stroke-dashoffset: 37px; } 10% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes H-right-move { 0% { stroke-dashoffset: 124px; } 5% { stroke-dashoffset: 124px; } 10% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes E-left-move { 0% { stroke-dashoffset: 124px; } 2% { stroke-dashoffset: 124px; } 6% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes E-top-move { 0% { stroke-dashoffset: 47px; } 6% { stroke-dashoffset: 47px; } 11% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes E-mid-move { 0% { stroke-dashoffset: 42px; } 8% { stroke-dashoffset: 42px; } 13% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes E-bottom-move { 0% { stroke-dashoffset: 47px; } 11% { stroke-dashoffset: 47px; } 16% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes L-one-long-move { 0% { stroke-dashoffset: 124px; } 2% { stroke-dashoffset: 124px; } 7% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes L-one-short-move { 0% { stroke-dashoffset: 44px; } 13% { stroke-dashoffset: 44px; } 18% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes L-two-long-move { 0% { stroke-dashoffset: 124px; } 3% { stroke-dashoffset: 124px; } 8% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes L-two-short-move { 0% { stroke-dashoffset: 44px; } 15% { stroke-dashoffset: 44px; } 20% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes O-move { 0% { stroke-dashoffset: 302px; } 4% { stroke-dashoffset: 302px; } 9% { stroke-dashoffset: 0px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes red-dot-grow { 0% { stroke-width: 0px; } 15% { stroke-width: 0px; } 20% { stroke-width: 44px; } 100% { stroke-width: 44px; } }
